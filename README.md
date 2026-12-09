@@ -292,3 +292,54 @@ reports and GitHub Actions job summary.
 
 HTML reports, JSON reports and screenshots are uploaded
 as GitHub Actions artifacts with 30-day retention.
+
+@'
+
+## Part Assignment 4 - Playwright Automation
+
+### Automated Scenarios
+
+- Flight search and purchase
+- SauceDemo login and logout
+- Empty login validation
+- Email-only validation
+- Password-only validation
+- Unregistered email and invalid password validation
+
+### Local Execution Results
+
+- Total Tests: 6
+- Passed: 6
+- Failed: 0
+- Skipped: 0
+- Pass Percentage: 100%
+- Browser: Chromium
+- Execution Duration: 9.2 seconds
+
+### Execution Command
+
+npx playwright test flightPurchase.spec.js loginLogout.spec.js loginValidation.spec.js --project=chromium --headed --workers=1 --reporter=html
+
+### Submission Evidence
+
+- JavaScript automation scripts
+- Word and PDF execution reports
+- Screenshot evidence
+- Preserved HTML report
+- Failure analysis and debugging documentation
+
+### Documentation
+
+- [Detailed README](README-Part-Assignment-4.md)
+- [PDF Report](docs/Part_Assignment_4_Execution_Report.pdf)
+- [Word Report](docs/Part_Assignment_4_Execution_Report.docx)
+
+### Known Limitation
+
+The invalid credentials scenario validates an unregistered
+email address. A registered email with an incorrect password
+has not been separately verified.
+
+'@ | Add-Content -Path README.md -Encoding UTF8
+
+git add README.md

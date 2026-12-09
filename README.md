@@ -124,3 +124,171 @@ Successfully automated the student registration form using
 Playwright and Faker-generated dynamic test data. All submitted
 student details were validated using Playwright assertions.
 
+
+---
+
+## Module 4 - Q3: Cucumber BDD Automation
+
+### Project Overview
+
+Automated Demo Web Shop functionalities using Playwright,
+JavaScript, Cucumber BDD, Page Object Model and Excel-driven
+test data.
+
+### Technologies Used
+
+- JavaScript
+- Node.js
+- Playwright
+- Cucumber.js
+- Gherkin
+- Page Object Model (POM)
+- XLSX - Excel Data Integration
+- Git and GitHub
+- GitHub Actions
+
+### Automated Scenarios
+
+| Scenario | Status |
+|---|---|
+| Customer Registration | Passed |
+| Customer Login | Passed |
+| Add Product to Wishlist | Failed / Blocked |
+| Email a Friend | Passed |
+
+### BDD Folder Structure
+
+```text
+Bdd/
+├── features/
+├── pages/
+├── step-definitions/
+├── support/
+├── test-data/
+│   └── TestData.xlsx
+├── reports/
+└── cucumber.cjs
+```
+
+### Installation
+
+```bash
+npm install
+npx playwright install
+```
+
+### Individual Scenario Execution
+
+```bash
+npx cucumber-js --config Bdd/cucumber.cjs --tags "@registration"
+
+npx cucumber-js --config Bdd/cucumber.cjs --tags "@login"
+
+npx cucumber-js --config Bdd/cucumber.cjs --tags "@wishlist"
+
+npx cucumber-js --config Bdd/cucumber.cjs --tags "@emailfriend"
+```
+
+### Sequential Execution
+
+```bash
+npx cucumber-js --config Bdd/cucumber.cjs --parallel 0
+```
+
+### Parallel Execution
+
+```bash
+npx cucumber-js --config Bdd/cucumber.cjs --parallel 2
+```
+
+### Execution Results
+
+| Parameter | Sequential | Parallel |
+|---|---:|---:|
+| Total Scenarios | 4 | 4 |
+| Passed | 3 | 3 |
+| Failed | 1 | 1 |
+| Total Steps | 29 | 29 |
+| Passed Steps | 26 | 26 |
+| Failed Steps | 1 | 1 |
+| Skipped Steps | 2 | 2 |
+| Pass Percentage | 75% | 75% |
+| Duration | 87.210s | 35.774s |
+
+Parallel execution reduced the observed execution time
+by approximately 59%, saving 51.436 seconds.
+
+### Known Application Limitation
+
+The Add to Wishlist button was unavailable on the tested
+product pages during manual and automated verification.
+
+Products tested:
+
+- 14.1-inch Laptop
+- Computing and Internet
+- Blue Jeans
+
+The behaviour was observed in guest and authenticated
+sessions across the tested products.
+
+The automation failed with an element-not-found error
+after waiting for 15000 milliseconds.
+
+The scenario remains blocked because the behaviour may
+be an intentional application configuration.
+
+The failure has been retained for transparent reporting
+and has not been artificially marked as passed.
+
+### Test Reports
+
+- [Sequential HTML Report](Bdd/reports/sequential-report.html)
+- [Sequential JSON Report](Bdd/reports/sequential-report.json)
+- [Parallel HTML Report](Bdd/reports/parallel-report.html)
+- [Parallel JSON Report](Bdd/reports/parallel-report.json)
+
+### Execution Evidence
+
+![Sequential Execution](screenshots/Q3-17-sequential-execution.png)
+
+![Parallel Execution](screenshots/Q3-19-parallel-execution.png)
+
+![Registration Success](screenshots/Q3-05-registration-success.png)
+
+![Login Success](screenshots/Q3-04-login-success.png)
+
+![Email a Friend Success](screenshots/Q3-14-email-friend-success.png)
+
+### Assignment Documentation
+
+- [Word Documentation](docs/Module_4_Q3_Cucumber_BDD.docx)
+- [PDF Documentation](docs/Module_4_Q3_Cucumber_BDD.pdf)
+
+### Conclusion
+
+The framework demonstrates BDD automation, reusable page
+objects, Excel-driven testing, tagged execution, sequential
+and parallel execution, screenshot capture, report generation
+and transparent failure analysis.
+
+
+
+### CI/CD Integration
+
+The project contains two independent GitHub Actions workflows:
+
+- playwright.yml - Playwright test execution
+- cucumber.yml - Cucumber BDD test execution
+
+The Cucumber workflow executes Registration, Login and
+Email a Friend scenarios using two parallel workers.
+
+The known blocked Wishlist scenario is executed separately
+as a non-blocking test.
+
+Its actual execution outcome is retained in the Cucumber
+reports and GitHub Actions job summary.
+
+HTML reports, JSON reports and screenshots are uploaded
+as GitHub Actions artifacts with 30-day retention.

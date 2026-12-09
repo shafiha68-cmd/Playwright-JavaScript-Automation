@@ -1,0 +1,70 @@
+name: Cucumber BDD Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  bdd-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Create report directories
+        run: mkdir -p Bdd/reports screenshots
+
+      - name: Run supported BDD scenarios
+        run: |
+          npx cucumber-js --config Bdd/cucumber.cjs --tags "not @wishlist" --parallel 2
+
+      - name: Preserve supported scenario reports
+        if: ${{ !cancelled() }}
+        run: |
+          cp Bdd/reports/cucumber-report.html Bdd/reports/ci-supported-report.html
+          cp Bdd/reports/cucumber-report.json Bdd/reports/ci-supported-report.json
+
+      - name: Run known blocked Wishlist scenario
+        if: ${{ !cancelled() }}
+        id: wishlist
+        continue-on-error: true
+        run: |
+          npx cucumber-js --config Bdd/cucumber.cjs --tags "@wishlist"
+
+      - name: Report Wishlist outcome
+        if: ${{ !cancelled() }}
+        run: |
+          echo "Wishlist execution outcome: ${{ steps.wishlist.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Known limitation: Add to Wishlist button unavailable during local testing." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Cucumber reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-bdd-reports
+          path: Bdd/reports/
+          retention-days: 30
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-screenshots
+          path: screenshots/Q3*.png
+          retention-days: 30

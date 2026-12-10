@@ -340,6 +340,4 @@ The invalid credentials scenario validates an unregistered
 email address. A registered email with an incorrect password
 has not been separately verified.
 
-'@ | Add-Content -Path README.md -Encoding UTF8
 
-git add README.md

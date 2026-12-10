@@ -341,3 +341,33 @@ email address. A registered email with an incorrect password
 has not been separately verified.
 
 
+
+---
+
+## Part Assignment 5 - Playwright Test Framework
+
+### Topics Covered
+
+- JSON Data-Driven Testing
+- Retry Mechanism and Flaky Tests
+- Smoke, Regression and Sanity Testing
+- ExcelJS Data Reading
+- Hard and Soft Assertions
+- Playwright Debugging
+
+### Execution Summary
+
+- Total Playwright Tests: 4
+- Passed: 4
+- Failed: 0
+- ExcelJS Execution: Completed
+- GitHub Actions: Pending verification
+
+### Documentation
+
+- [Detailed README](README-Part-Assignment-5.md)
+- [PDF Report](docs/PartAssignment5/Part_Assignment_5_Final_Report.pdf)
+- [Word Report](docs/PartAssignment5/Part_Assignment_5_Final_Report.docx)
+- [Execution Screenshots](screenshots/PartAssignment5)
+- [HTML Reports](reports/PartAssignment5)
+

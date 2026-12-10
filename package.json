@@ -14,5 +14,8 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "xlsx": "^0.18.5"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
   }
 }

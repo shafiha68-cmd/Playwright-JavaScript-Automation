@@ -371,3 +371,40 @@ has not been separately verified.
 - [Execution Screenshots](screenshots/PartAssignment5)
 - [HTML Reports](reports/PartAssignment5)
 
+
+---
+
+## Part Assignment 6 - API Testing, CI/CD and AI
+
+### Practical Implementation
+
+- Dynamic POST API automation using Playwright
+- Faker-based random test data generation
+- Luxon-based dynamic booking dates
+- HTTP status and response body assertions
+- API request and response report attachments
+
+### Execution Results
+
+| Metric | Result |
+|---|---|
+| Total Tests | 1 |
+| Passed | 1 |
+| Failed | 0 |
+| Duration | 1.7 seconds |
+
+### Documentation
+
+- [Detailed README](README-Part-Assignment-6.md)
+- [Theory Answers](docs/PartAssignment6/Part-B-Theory-Answers.md)
+- [Word Report](docs/PartAssignment6/Part_Assignment_6_Final_Report.docx)
+- [PDF Report](docs/PartAssignment6/Part_Assignment_6_Final_Report.pdf)
+- [Screenshots](screenshots/PartAssignment6/)
+- [HTML Report](reports/PartAssignment6/Task1/index.html)
+
+### Additional Knowledge Covered
+
+Git, GitHub, Jenkins, CI/CD, GitHub Actions,
+API Authentication, Network Interception,
+Prompt Engineering, GitHub Copilot and MCP.
+
